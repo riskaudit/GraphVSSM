@@ -1,0 +1,29 @@
+function [  recon_q_binomial, ...
+            recon_sampled_heightTMinMax, recon_sampled_X_primeTMinMax] = ...
+                decoderTE(...
+                    p, ...
+                    sampled_delta_q, ...
+                    sampled_delta_sampled_height, ...
+                    sampled_delta_q_sampled_delta_sampled_height, ...
+                    A)
+   
+    ANorm = normalizeAdjacency(A);
+    
+    Z1 = [sampled_delta_q ...
+          sampled_delta_sampled_height ...
+          sampled_delta_q_sampled_delta_sampled_height];
+    Z2 = ANorm * Z1 * p.mult1.Weights;
+    Z2 = leakyrelu(Z2);
+    Z2 = Z2./(1+exp(-10.*Z2)); 
+    Z3 = ANorm * Z2 * p.mult2.Weights;
+    Z3 = leakyrelu(Z3) + Z2; 
+    Z3 = Z3./(1+exp(-10.*Z3));
+    Z4 = ANorm * Z3 * p.mult3.Weights;
+
+    X_prime = 1./(1+exp(-10.*Z4));
+    recon_q_binomial = X_prime(:,1);
+    recon_sampled_heightTMinMax = X_prime(:,2);
+    recon_sampled_X_primeTMinMax = X_prime(:,3:14);
+
+end
+
