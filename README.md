@@ -1,4 +1,4 @@
-🗓️ **Last updated:** August 4, 2025
+🗓️ **Last updated:** August 4, 2025 
 
 # **Graph Variational State-Space Model for Probabilistic Spatiotemporal Inference of Dynamic Exposure and Vulnerability for Regional Disaster Resilience Assessment**
 
