@@ -11,6 +11,8 @@ This code depends on [MATLAB R2025b](https://uk.mathworks.com/), [QGIS 3.40.5-Br
 
 ## **2. Data**
 
+Due to the large storage requirement (especially for the 46 countries of METEOR 2.5D), the training data (i.e., tiles) across the three case studies will be made available in the future. However, we provide the resulting maps below.
+
 | Data Repository  | Link |
 | ------------- | ------------- |
 | A City-Scale Dataset of Annual Spatiotemporal Maps of Building Exposure and Physical Vulnerability in Quezon City, Philippines (2016–2030) via Graph Variational State-Space Model (GraphVSSM)  | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.16655873.svg)](https://doi.org/10.5281/zenodo.16655873)  |
@@ -20,10 +22,32 @@ This code depends on [MATLAB R2025b](https://uk.mathworks.com/), [QGIS 3.40.5-Br
 
 ## **3. Code**
 
+There are three main modules in this repository, which correspond to three case studies presented in our paper. While the training data are currently unavailable due to large storage requirement, we provide the relevant codes, scripts, and modules, so that anyone can still review the step-by-step implementation of GraphVSSM.
+
+1. In `code\main\`:
+   - `QuezonCityPHL_Train.m` - a script for training of Case Study 1.
+   - `QuezonCityPHL_Infer.m` - a script for downstream inference of Case Study 1.
+   - `KhurushkulBGD.m` - a script for training and inference of Case Study 2 (Khurushkul).
+   - `FreetownSLE.m` - a script for training and inference of Case Study 2 (Khurushkul).
+   - `METEOR25D.m` - a script for training and inference of Case Study 3 (METEOR 2.5D).
+2. In `code\models\<OE/TE/OV/TV>\`:
+   - `decoder<OE/TE/OV/TV>.m` - a function for decoder network
+   - `encoder<OE/TE/OV/TV>.m` - a function for encoder network
+   - `initializeP<OE/TE/OV/TV>.m` - a function that initializes the encoder-decoder architecture
+   - `model<OE/TE/OV/TV>loss.m` - a function that computes losses
+3. In `code\helper\`
+   - `getWeight\` - a set of functions for computing weights for loss calculations
+   - `manuscriptFigures\` - a set of functions for Figures 2 and 3 of manuscript
+   - `prepInput\` - a set of functions to reorganize the structure to be suitable as inputs
+   - `trainingFigs\` - a set of functions to initialize figures for training
+   - `utility\` - a set of functions for various purposes like construction of grid-based adjacency matrices
+4. In `gnn\`: contains the trained GraphVSSM models across the three case studies
+5. In `plot\`: contains the corresponding loss plots across the three case studies
 
 ## **4. Repository Structure**
 ```
 .
+├── LICENSE
 ├── code
 │   ├── helper
 │   │   ├── getWeight
@@ -97,7 +121,6 @@ This code depends on [MATLAB R2025b](https://uk.mathworks.com/), [QGIS 3.40.5-Br
 │       ├── ...
 │       ├── GraphVSSM_OVparameters_YEM.mat
 │       └── GraphVSSM_OVparameters_ZMB.mat
-├── LICENSE
 ├── plot
 │   ├── 1-QuezonCityPHL
 │   │   ├── OE
