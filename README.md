@@ -1,6 +1,15 @@
+🗓️ **Last updated:** August 4, 2025
+
 # **Graph Variational State-Space Model for Probabilistic Spatiotemporal Inference of Dynamic Exposure and Vulnerability for Regional Disaster Resilience Assessment**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+
+
+## **1. Installation**
+
+This code depends on [MATLAB R2025b](https://uk.mathworks.com/), [QGIS 3.40.5-Brastislava](https://www.qgis.org/en/site/forusers/download.html), or any newer versions. The MATLAB toolboxes for [Mapping](https://uk.mathworks.com/products/mapping.html), [Financial](https://uk.mathworks.com/products/finance.html), [Statistics and Machine Learning](https://uk.mathworks.com/help/stats/getting-started-12.html), and [Deep Learning](https://uk.mathworks.com/help/deeplearning/ug/deep-learning-in-matlab.html) must also be installed to enable the data import and export of GeoTIFF files (*.tif) and perform the deep learning training. Educational license is available for schools and universities.
+
+## **2. Data**
 
 | Data Repository  | Link |
 | ------------- | ------------- |
@@ -9,3 +18,123 @@
 | METEOR 2.5D: An Open Geospatial Dataset of Spatiotemporal Evolution of Physical Vulnerability in UN-recognized Least Developed Countries (as of 2020) at Five-year Intervals, 1975-2030 (Part 1 of 2)  | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.16608380.svg)](https://doi.org/10.5281/zenodo.16608380)  |
 | METEOR 2.5D: An Open Geospatial Dataset of Spatiotemporal Evolution of Physical Vulnerability in UN-recognized Least Developed Countries (as of 2020) at Five-year Intervals, 1975-2030 (Part 2 of 2)  | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.16695059.svg)](https://doi.org/10.5281/zenodo.16695059)  |
 
+## **3. Code**
+
+
+## **4. Repository Structure**
+```
+.
+├── code
+│   ├── helper
+│   │   ├── getWeight
+│   │   │   ├── getOVInputWeights.m
+│   │   │   ├── getTEInputWeights.m
+│   │   │   └── getTVInputWeights.m
+│   │   ├── manuscriptFigures
+│   │   │   ├── figure2.m
+│   │   │   └── figure3.m
+│   │   ├── prepInput
+│   │   │   ├── prepareData.m
+│   │   │   ├── prepareOE4TE.m
+│   │   │   ├── prepareOV4TV.m
+│   │   │   ├── prepareReducedAdj4OVTV.m
+│   │   │   └── prepareTE4OV.m
+│   │   ├── trainingFigs
+│   │   │   ├── initializeOEfig.m
+│   │   │   ├── initializeOVfig.m
+│   │   │   ├── initializeTEfig.m
+│   │   │   └── initializeTVfig.m
+│   │   └── utility
+│   │       ├── dataSplit.m
+│   │       ├── initializeGlorot.m
+│   │       ├── masked_grid_adjacency.m
+│   │       ├── modelOVlossOSB.m
+│   │       ├── modelOVlossSHOCK.m
+│   │       ├── nanfilter2.m
+│   │       ├── normalizeAdjacency.m
+│   │       ├── sparse_dilate_ultra.m
+│   │       └── wQReconLoss.m
+│   ├── main
+│   │   ├── FreetownSLE.m
+│   │   ├── KhurushkulBGD.m
+│   │   ├── METEOR25D.m
+│   │   ├── QuezonCityPHL_Infer.m
+│   │   └── QuezonCityPHL_Train.m
+│   └── models
+│       ├── OE
+│       │   ├── decoderOE.m
+│       │   ├── encoderOE.m
+│       │   ├── initializePOE.m
+│       │   └── modelOEloss.m
+│       ├── OV
+│       │   ├── decoderOV.m
+│       │   ├── encoderOV.m
+│       │   ├── initializePOV.m
+│       │   └── modelOVloss.m
+│       ├── TE
+│       │   ├── decoderTE.m
+│       │   ├── encoderTE.m
+│       │   ├── initializePTE.m
+│       │   └── modelTEloss.m
+│       └── TV
+│           ├── decoderTV.m
+│           ├── encoderTV.m
+│           ├── initializePTV.m
+│           └── modelTVloss.m
+├── gnn
+│   ├── 1-QuezonCityPHL
+│   │   ├── GraphVSSM_OEparameters.mat
+│   │   ├── GraphVSSM_OVparameters.mat
+│   │   ├── GraphVSSM_TEparameters.mat
+│   │   └── GraphVSSM_TVparameters.mat
+│   ├── 2-FreetownSLE
+│   │   └── GraphVSSM_OVparameters.mat
+│   ├── 2-KhurushkulBGD
+│   │   └── GraphVSSM_OVparameters.mat
+│   └── 3-METEOR25D
+│       ├── GraphVSSM_OVparameters_AFG.mat
+│       ├── GraphVSSM_OVparameters_AGO.mat
+│       ├── ...
+│       ├── GraphVSSM_OVparameters_YEM.mat
+│       └── GraphVSSM_OVparameters_ZMB.mat
+├── LICENSE
+├── plot
+│   ├── 1-QuezonCityPHL
+│   │   ├── OE
+│   │   │   ├── OE_KL_BH.fig
+│   │   │   ├── OE_KL_BP.fig
+│   │   │   └── OE_ReconLoss.fig
+│   │   ├── OV
+│   │   │   ├── OV_KL.fig
+│   │   │   └── OV_ReconLoss.fig
+│   │   ├── TE
+│   │   │   ├── TE_KL_BH.fig
+│   │   │   ├── TE_KL_BP.fig
+│   │   │   ├── TE_ReconLoss_BH.fig
+│   │   │   └── TE_ReconLoss_BP.fig
+│   │   └── TV
+│   │       ├── TV_CEL.fig
+│   │       ├── TV_KL.fig
+│   │       ├── TV_ReconLoss_P.fig
+│   │       └── TV_ReconLoss_X.fig
+│   ├── 2-FreetownSLE
+│   │   ├── OV_KL.fig
+│   │   └── OV_ReconLoss.fig
+│   ├── 2-KhurushkulBGD
+│   │   ├── OV_KL.fig
+│   │   └── OV_ReconLoss.fig
+│   └── 3-METEOR25D
+│       ├── OV-KLloss
+│       │   ├── OV_KL_AFG.fig
+│       │   ├── OV_KL_AGO.fig
+│       │   ├── ...
+│       │   ├── OV_KL_YEM.fig
+│       │   └── OV_KL_ZMB.fig
+│       └── OV-Reconloss
+│           ├── OV_ReconLoss_AFG.fig
+│           ├── OV_ReconLoss_AGO.fig
+│           ├── ...
+│           ├── OV_ReconLoss_YEM.fig
+│           └── OV_ReconLoss_ZMB.fig
+└── README.md
+```
